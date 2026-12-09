@@ -1,114 +1,125 @@
 
-
 # Sweets - Local AI Assistant Project
-
-
 
 ## Project Overview
 
+Sweets is a personal software development project focused on building a local AI assistant while developing my skills in Python, Git, artificial intelligence, cybersecurity, and systems integration.
 
+The long-term goal is to develop a personalized AI assistant capable of operating locally, retaining information, automating tasks, and assisting with technical workflows.
 
-Sweets is a personal software development project focused on building a local AI assistant while developing my skills in Python, Git, and artificial intelligence.
+## Current Version: v0.2
 
+Phase 6 - Local AI Integration
 
-
-## Current Version: v0.1
-
-
-
-The current version is a rule-based chatbot that serves as the foundation for future AI integration.
-
-
+Sweets has successfully transitioned from a rule-based chatbot into a functional conversational AI assistant powered by a locally hosted large language model (LLM).
 
 ## Current Features
 
-
-
 - Personalized greetings
-
-- User input processing
-
-- Case-insensitive responses
-
-- Whitespace normalization
-
-- Conditional responses
-
+- Natural language input processing
+- Dynamic AI-generated responses
+- Local large language model integration
+- Multi-turn conversational memory
+- User name recognition
+- Custom AI personality through system prompts
 - Continuous conversation loop
-
-- Exit command with a personalized goodbye
-
-
+- Case-insensitive exit command
+- Personalized goodbye
 
 ## Technologies Used
 
-
-
 - Python
-
+- Ollama
+- Llama 3.2 (3B parameter model)
+- Ollama Python library
 - Git
-
+- GitHub
 - Windows Command Prompt
 
+## System Architecture
 
+User Input
+    -> Python Application
+    -> Conversation History
+    -> Ollama
+    -> Llama 3.2
+    -> AI-Generated Response
 
-## How to Run
+The Python application manages user interaction, system instructions, and conversation history while Ollama handles local language model inference.
 
+## Installation and Usage
 
+Requirements:
 
-Install Python, open a terminal in the project directory, and run:
+- Python
+- Ollama
+- Ollama Python library
+- Llama 3.2:3b model
 
+Install the required Python library:
 
+    pip install ollama
 
-`python sweets.py`
+Download the language model:
 
+    ollama pull llama3.2:3b
 
+With Ollama running, launch the application:
+
+    python sweets.py
 
 Type `exit` to end the conversation.
 
+## Development Milestones
 
+### Version 0.1 - Programming Foundation
 
-No external Python libraries are required.
+- Python programming fundamentals
+- Variables and user input
+- Conditional statements
+- String manipulation
+- Continuous conversation loops
+- Git version control
 
+### Version 0.2 - Local AI Integration
 
+- Local LLM integration
+- System prompt implementation
+- Python lists and dictionaries
+- Conversation history management
+- Dynamic response generation
+- Functional testing and debugging
+
+## Testing
+
+Phase 6 functionality testing: 7/7 tests passed.
+
+## Current Limitations
+
+- Conversation memory is limited to the current session.
+- Information is not yet retained after restarting the application.
+- Performance depends on available system hardware.
+- Interaction is currently text-based.
 
 ## Future Development
 
-
-
-- Local AI model integration
-
 - Persistent memory
-
-- Natural language processing
-
 - Voice recognition
-
 - Text-to-speech
-
 - Task automation
-
+- Cybersecurity assistance
+- System diagnostics
 - Hardware optimization
-
-
+- Expanded AI capabilities
 
 ## Development Status
 
-
-
 Active development.
 
+Phase 6 completed - December 9, 2026.
 
-
-Version 0.1 establishes the programming foundation. An AI model has not yet been integrated.
-
-
+Next milestone: Phase 7 - Persistent Memory.
 
 ## Developer
 
-
-
-PCutta
-
-
-
+Paul Ellis (PCutta)
