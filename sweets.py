@@ -40,13 +40,45 @@ messages = [
     {"role": "system", "content": SYSTEM_PROMPT},
     {"role": "user", "content": "My name is " + name + ". I am " + str(age) + " years old."}
 ]
-
+if "facts" in memory:
+    for fact in memory["facts"]:
+        messages.append({"role": "user", "content": fact})
 while True:
     user_input = input("You: ").strip()
 
     if user_input.lower() == "exit":
         print("Goodbye, " + name + ".")
         break
+    if user_input.lower().startswith("remember "):
+        fact = user_input[9:]
+        if "facts" not in memory:
+            memory["facts"] = []
+        if fact not in memory["facts"]:
+            memory["facts"].append(fact)
+            save_memory(memory)
+            messages.append({"role": "user", "content": fact})
+            print("Sweets: I'll remember that.")
+        else:
+            print("Sweets: I already remember that.") 
+        continue
+    if user_input.lower() == "memories":
+        if "facts" in memory:
+            for fact in memory["facts"]:
+                print("- " + fact)
+        else:
+            print("Sweets: I don't have any stored memories yet.")
+        continue
+    if user_input.lower().startswith("forget "):
+        fact = user_input[7:]
+        if "facts" in memory and fact in memory["facts"]:
+            memory["facts"].remove(fact)
+            save_memory(memory)
+            if {"role": "user", "content": fact} in messages:
+                messages.remove({"role": "user", "content": fact})
+            print("Sweets: I've forgotten that fact.")
+        else:
+            print("Sweets: I don't have that fact stored.")
+        continue
     messages.append({"role": "user","content": user_input})
     response = ollama.chat(model=MODEL,messages=messages)
     assistant_reply = response["message"]["content"]
