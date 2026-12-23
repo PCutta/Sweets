@@ -70,11 +70,17 @@ while True:
         continue
     if user_input.lower().startswith("forget "):
         fact = user_input[7:]
-        if "facts" in memory and fact in memory["facts"]:
-            memory["facts"].remove(fact)
+        matching_fact = None
+        if "facts" in memory:
+            for stored_fact in memory["facts"]:
+                if stored_fact.lower() == fact.lower():
+                    matching_fact = stored_fact
+                    break
+        if matching_fact is not None:
+            memory["facts"].remove(matching_fact)
             save_memory(memory)
-            if {"role": "user", "content": fact} in messages:
-                messages.remove({"role": "user", "content": fact})
+            if {"role": "user", "content": matching_fact} in messages:
+                messages.remove({"role": "user", "content": matching_fact})
             print("Sweets: I've forgotten that fact.")
         else:
             print("Sweets: I don't have that fact stored.")
