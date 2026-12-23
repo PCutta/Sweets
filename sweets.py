@@ -53,7 +53,12 @@ while True:
         fact = user_input[9:]
         if "facts" not in memory:
             memory["facts"] = []
-        if fact not in memory["facts"]:
+        duplicate_found = False
+        for stored_fact in memory["facts"]:
+            if stored_fact.lower() == fact.lower():
+                duplicate_found = True
+                break
+        if not duplicate_found:
             memory["facts"].append(fact)
             save_memory(memory)
             messages.append({"role": "user", "content": fact})
