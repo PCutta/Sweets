@@ -50,12 +50,12 @@ while True:
         print("Goodbye, " + name + ".")
         break
     if user_input.lower().startswith("remember "):
-        fact = user_input[9:]
+        fact = user_input[9:].strip()
         if "facts" not in memory:
             memory["facts"] = []
         duplicate_found = False
         for stored_fact in memory["facts"]:
-            if stored_fact.lower() == fact.lower():
+            if stored_fact.strip().lower() == fact.lower():
                 duplicate_found = True
                 break
         if not duplicate_found:
@@ -74,11 +74,11 @@ while True:
             print("Sweets: I don't have any stored memories yet.")
         continue
     if user_input.lower().startswith("forget "):
-        fact = user_input[7:]
+        fact = user_input[7:].strip()
         matching_fact = None
         if "facts" in memory:
             for stored_fact in memory["facts"]:
-                if stored_fact.lower() == fact.lower():
+                if stored_fact.strip().lower() == fact.lower():
                     matching_fact = stored_fact
                     break
         if matching_fact is not None:
