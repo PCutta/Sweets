@@ -70,7 +70,7 @@ while True:
             print("Sweets: I already remember that.") 
         continue
     if user_input.lower() == "memories":
-        if "facts" in memory:
+        if "facts" in memory and memory["facts"]:
             for fact in memory["facts"]:
                 print("- " + fact)
         else:
